@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beanfun 帳號管理</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+        background: #fffaf4;
+        color: #2f2419;
+      }
+
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      p {
+        color: #6b5a47;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid #ecd7c0;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #f2e5d7;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #fff3e3;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+        background: #ff8a00;
+        color: white;
+      }
+
+      button.secondary {
+        background: #f0e2d2;
+        color: #503621;
+      }
+
+      .empty {
+        padding: 18px;
+        border: 1px dashed #d9b48f;
+        border-radius: 10px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Beanfun 帳號資料管理</h1>
+      <p>這裡可以查看目前所有已綁定的 `accountId`，並做重新命名或刪除。</p>
+
+      <div class="toolbar">
+        <button id="reloadButton" class="secondary">重新整理</button>
+        <button id="clearAllButton">清空全部資料</button>
+      </div>
+
+      <div id="emptyState" class="empty" hidden>目前沒有任何已保存的帳號資料。</div>
+      <table id="table" hidden>
+        <thead>
+          <tr>
+            <th>顯示名稱</th>
+            <th>Account ID</th>
+            <th>遊戲</th>
+            <th>更新時間</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

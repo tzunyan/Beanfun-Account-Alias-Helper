@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beanfun 帳號綁定</title>
+    <style>
+      body {
+        margin: 0;
+        min-width: 360px;
+        font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+        background: #fffaf4;
+        color: #2f2419;
+      }
+
+      .wrap {
+        padding: 16px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+
+      p {
+        margin: 0 0 12px;
+        color: #6b5a47;
+        font-size: 13px;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+      }
+
+      .primary {
+        background: #ff8a00;
+        color: white;
+      }
+
+      .secondary {
+        background: #f0e2d2;
+        color: #503621;
+      }
+
+      .list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .item {
+        padding: 10px;
+        border: 1px solid #ecd7c0;
+        border-radius: 10px;
+        background: white;
+      }
+
+      .item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .meta {
+        color: #6b5a47;
+        font-size: 12px;
+      }
+
+      .actions {
+        margin-top: 8px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .empty {
+        padding: 18px;
+        border: 1px dashed #d9b48f;
+        border-radius: 10px;
+        color: #7a614b;
+        background: #fff;
+      }
+
+      .footer {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #7a614b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Beanfun 帳號綁定</h1>
+      <p>第一次打開帳號清單時會自動記錄，之後會顯示在右下快速啟動。</p>
+
+      <div class="toolbar">
+        <button id="refreshButton" class="secondary">重新整理</button>
+        <button id="clearButton" class="primary">清空全部</button>
+      </div>
+
+      <div id="list" class="list"></div>
+      <div id="emptyState" class="empty" hidden>目前還沒有記錄到任何帳號。</div>
+
+      <div class="footer">提示：也可以在遊戲帳號清單中點擊 <code>✎ 命名</code> 來改成你熟悉的別名。</div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

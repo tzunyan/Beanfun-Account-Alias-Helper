@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Beanfun Account Alias Helper",
+  "version": "0.1.0",
+  "description": "Bind beanfun account IDs to friendly names and show them in quick launch lists.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://beanfun.com/*",
+    "*://*.beanfun.com/*",
+    "*://gamania.com/*",
+    "*://*.gamania.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://beanfun.com/*",
+        "*://*.beanfun.com/*",
+        "*://gamania.com/*",
+        "*://*.gamania.com/*"
+      ],
+      "js": ["content-script.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Beanfun Account Alias Helper",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
